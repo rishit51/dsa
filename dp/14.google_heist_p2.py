@@ -14,7 +14,26 @@ def maximum_haul(values: list[int], k: int) -> int | None:
 
     Implement your dynamic programming solution here.
     """
-    raise NotImplementedError("Implement maximum_haul first.")
+    n = len(values)
+    if k == 0:
+        return 0
+    if k > (n + 1) // 2:
+        return None
+
+    impossible = float("-inf")
+    dp = [[impossible] * (k + 1) for _ in range(n + 1)]
+
+    for i in range(n + 1):
+        dp[i][0] = 0
+
+    for i in range(1, n + 1):
+        for j in range(1, k + 1):
+            skip = dp[i - 1][j]
+            take = dp[max(0, i - 2)][j - 1] + values[i - 1]
+            dp[i][j] = max(skip, take)
+
+    return None if dp[n][k] == impossible else int(dp[n][k])
+        
 
 
 # ==========================================
